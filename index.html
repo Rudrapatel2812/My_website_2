@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rudra Patel — ML Engineer & AI Researcher</title>
-  <meta name="description" content="Portfolio of Rudra Patel — ML Engineer, AI Researcher, and NASA ARCS Lab Research Assistant." />
+  <title>Rudra Patel | ML Engineer & AI Researcher</title>
+  <meta name="description" content="Portfolio of Rudra Patel | ML Engineer, AI Researcher, and NASA ARCS Lab Research Assistant." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -978,7 +978,67 @@
 
     .facts-quote span { color: var(--muted); font-size: 0.85rem; font-weight: 400; display: block; margin-top: 0.5rem; font-family: var(--mono); }
 
+    /* ─── WHY ME ────────────────────────────────────────────────── */
+    .why-me {
+      margin-top: 3.5rem;
+      padding-top: 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .why-me-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .why-card {
+      background: var(--bg-3);
+      box-shadow: 0px 0px 0px 1px rgba(255,255,255,0.07), 0px 2px 8px rgba(0,0,0,0.35), 0px 0px 0px 1px rgba(7,7,9,0.8) inset;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow var(--ease), transform var(--ease);
+    }
+
+    .why-card:hover {
+      box-shadow: 0px 0px 0px 1px rgba(247,183,49,0.3), 0px 8px 24px rgba(0,0,0,0.4);
+      transform: translateY(-4px);
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), #ff8c42);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--ease);
+    }
+
+    .why-card:hover::before { transform: scaleX(1); }
+
+    .why-icon {
+      font-size: 1.6rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .why-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+
+    .why-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
     @media (max-width: 820px) {
+      .why-me-grid { grid-template-columns: 1fr; }
       .hobby-grid { grid-template-columns: repeat(2, 1fr); }
       .human-grid { grid-template-columns: 1fr; gap: 2rem; }
     }
@@ -1061,13 +1121,13 @@ const DATA = {
   projects: [
     {
       title:       "Washington State Legal Assistant",
-      description: "AI-powered legal research chatbot covering 12,000+ Washington State RCW sections. Uses RAG with a similarity threshold anti-hallucination system — zero hallucination policy enforced at the retrieval layer. Serves 800+ users with rate limiting and row-level security in production.",
+      description: "AI-powered legal research chatbot covering 12,000+ Washington State RCW sections. Uses RAG with a similarity threshold anti-hallucination system. Zero hallucination policy enforced at the retrieval layer. Serves 800+ users with rate limiting and row-level security in production.",
       tech:        ["Python", "FastAPI", "Next.js", "PostgreSQL", "pgvector", "OpenAI", "LangChain", "Docker"],
       liveUrl:     "https://chatbot-washinton-law-website.vercel.app",
       repoUrl:     "https://github.com/Rudrapatel2812/chatbot_washinton_law_website",
     },
     {
-      title:       "Alex — Multi-Agent Financial Advisor",
+      title:       "Alex | Multi-Agent Financial Advisor",
       description: "Multi-agent financial planning system with 5 specialized agents for portfolio analysis, market data, risk assessment, compliance monitoring, and reporting. Features hybrid local/cloud model routing via LangGraph orchestration, deployed on AWS with full containerized infrastructure.",
       tech:        ["Python", "LangChain", "LangGraph", "OpenAI", "Claude API", "AWS", "Docker", "Kubernetes"],
       liveUrl:     "",
@@ -1137,18 +1197,18 @@ const DATA = {
   // ✏️ EDIT YOUR CERTIFICATIONS HERE
   certifications: [
     "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
-    "Career Essentials in Data Analysis — Microsoft & LinkedIn",
-    "AZ-104 Microsoft Azure Administrator — KodeKloud",
-    "Building LLM Applications with Prompt Engineering — NVIDIA",
-    "Advanced Software Engineering Virtual Experience — Walmart",
-    "Software Engineering Virtual Experience — Goldman Sachs",
+    "Career Essentials in Data Analysis, Microsoft & LinkedIn",
+    "AZ-104 Microsoft Azure Administrator, KodeKloud",
+    "Building LLM Applications with Prompt Engineering, NVIDIA",
+    "Advanced Software Engineering Virtual Experience, Walmart",
+    "Software Engineering Virtual Experience, Goldman Sachs",
   ],
 
   // ✏️ EDIT YOUR PUBLICATIONS HERE
   publications: [
     {
       title: "GAN (Generative Adversarial Network)-Based Image Super-Resolution: A Technical Perspective",
-      venue: "ICTIS 2023 — International Conference on ICT for Intelligent Systems",
+      venue: "ICTIS 2023, International Conference on ICT for Intelligent Systems",
       url:   "https://www.researchgate.net/publication/373530962_GAN_Generative_Adversarial_Network-Based_Image_Super-Resolution_A_Technical_Perspective",
     },
   ],
@@ -1263,6 +1323,27 @@ function renderAbout() {
               <div class="stat-label">${s.label}</div>
             </div>
           `).join('')}
+        </div>
+      </div>
+
+      <div class="why-me fade-up">
+        <h3 class="sec-title" style="font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:1.8rem">Why <em>Me</em></h3>
+        <div class="why-me-grid">
+          <div class="why-card fade-up" data-delay="1">
+            <div class="why-icon">&#x1f525;</div>
+            <div class="why-title">I Don't Give Up</div>
+            <div class="why-desc">When things break at 2am or a model won't converge, I stay until it's solved. Quitting has never been in my vocabulary. Persistence is how I've gone from ISRO to NASA.</div>
+          </div>
+          <div class="why-card fade-up" data-delay="2">
+            <div class="why-icon">&#x26a1;</div>
+            <div class="why-title">I Adapt Fast</div>
+            <div class="why-desc">New framework, new language, new domain. Give me a weekend and I'll be building with it. I've gone from satellite data pipelines to multi-agent systems to rover autonomy because I learn whatever the problem demands.</div>
+          </div>
+          <div class="why-card fade-up" data-delay="3">
+            <div class="why-icon">&#x1f680;</div>
+            <div class="why-title">I Ship, Not Just Study</div>
+            <div class="why-desc">I don't just learn new tech. I put it into production. Every new tool or framework I pick up turns into a working system with real users, not a tutorial project collecting dust.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1408,7 +1489,7 @@ function renderHuman() {
         <div class="hobby-card fade-up" data-delay="3">
           <div class="hobby-emoji">✈️</div>
           <div class="hobby-name">Travel</div>
-          <div class="hobby-note">New cultures, new food, new perspectives — the fastest way to rewire how you think</div>
+          <div class="hobby-note">New cultures, new food, new perspectives. The fastest way to rewire how you think</div>
         </div>
         <div class="hobby-card fade-up" data-delay="4">
           <div class="hobby-emoji">🤝</div>
@@ -1423,7 +1504,7 @@ function renderHuman() {
           <div class="facts-list">
             <div class="fact-item">
               <span class="fact-num">01</span>
-              <span class="fact-text">My career went from <strong>ISRO to NASA</strong> — I didn't plan it that way, it just kept getting more interesting</span>
+              <span class="fact-text">My career went from <strong>ISRO to NASA</strong>. I didn't plan it that way, it just kept getting more interesting</span>
             </div>
             <div class="fact-item">
               <span class="fact-num">02</span>
@@ -1435,7 +1516,7 @@ function renderHuman() {
             </div>
             <div class="fact-item">
               <span class="fact-num">04</span>
-              <span class="fact-text">I've debugged production pipelines at 2am, cooked biryani for 20 people, and hiked 15 miles — all in the same week. <strong>Quitting isn't really my thing</strong></span>
+              <span class="fact-text">I've debugged production pipelines at 2am, cooked biryani for 20 people, and hiked 15 miles, all in the same week. <strong>Quitting isn't really my thing</strong></span>
             </div>
           </div>
         </div>
@@ -1445,7 +1526,7 @@ function renderHuman() {
           <div class="currently-list">
             <div class="currently-item">
               <span class="currently-dot active"></span>
-              <span>Learning to surf — currently losing to waves in California</span>
+              <span>Learning to surf, currently losing to waves in California</span>
             </div>
             <div class="currently-item">
               <span class="currently-dot learning"></span>
@@ -1457,15 +1538,15 @@ function renderHuman() {
             </div>
             <div class="currently-item">
               <span class="currently-dot active"></span>
-              <span>Open to full-time ML Engineer / Research roles — May 2026</span>
+              <span>Open to full-time ML Engineer / Research roles, May 2026</span>
             </div>
           </div>
         </div>
       </div>
 
       <blockquote class="facts-quote fade-up">
-        "What keeps me in ML is simple — the moment a model learns something you never explicitly taught it. That never gets old."
-        <span>— on what makes this field worth it</span>
+        "What keeps me in ML is simple. The moment a model learns something you never explicitly taught it. That never gets old."
+        <span>on what makes this field worth it</span>
       </blockquote>
     </div>
   `;
@@ -1485,7 +1566,7 @@ function renderContact() {
       <p class="sec-eyebrow">08. Contact</p>
       <h2 class="sec-title">Let's <em>Connect</em></h2>
       <p class="contact-intro fade-up">
-        Whether you're working on a cutting-edge ML problem, hiring for an ML/AI role, or just want to talk shop — my inbox is always open.
+        Whether you're working on a cutting-edge ML problem, hiring for an ML/AI role, or just want to talk shop, my inbox is always open.
       </p>
       <div class="contact-grid">
         ${items.map((item, i) => `
