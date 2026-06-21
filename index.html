@@ -1060,23 +1060,23 @@ const DATA = {
   // Leave as "" to hide the button entirely
   projects: [
     {
-      title:       "Legal Chatbot for Washington State Law",
-      description: "A LLaMA/OpenAI RAG chatbot for answering law-based queries using semantically indexed legislation data. Integrated FAISS + LangChain for vector search and legal topic filters. Reduced user research time by over 80% through accurate, source-linked response generation.",
-      tech:        ["LLaMA", "OpenAI", "FAISS", "LangChain", "RAG", "FastAPI", "Python"],
-      liveUrl:     "",
+      title:       "Washington State Legal Assistant",
+      description: "AI-powered legal research chatbot covering 12,000+ Washington State RCW sections. Uses RAG with a similarity threshold anti-hallucination system — zero hallucination policy enforced at the retrieval layer. Serves 800+ users with rate limiting and row-level security in production.",
+      tech:        ["Python", "FastAPI", "Next.js", "PostgreSQL", "pgvector", "OpenAI", "LangChain", "Docker"],
+      liveUrl:     "https://chatbot-washinton-law-website.vercel.app",
       repoUrl:     "https://github.com/Rudrapatel2812/chatbot_washinton_law_website",
     },
     {
       title:       "Alex — Multi-Agent Financial Advisor",
-      description: "Five specialized AI agents on AWS that collaborate to analyze portfolios, plan retirement, and research markets in real time. Orchestration layer via LangChain coordinates memory, tool-use, and parallel agent workflows across containerized microservices.",
-      tech:        ["AWS", "LangChain", "Multi-Agent", "Docker", "Kubernetes", "PostgreSQL"],
+      description: "Multi-agent financial planning system with 5 specialized agents for portfolio analysis, market data, risk assessment, compliance monitoring, and reporting. Features hybrid local/cloud model routing via LangGraph orchestration, deployed on AWS with full containerized infrastructure.",
+      tech:        ["Python", "LangChain", "LangGraph", "OpenAI", "Claude API", "AWS", "Docker", "Kubernetes"],
       liveUrl:     "",
       repoUrl:     "https://github.com/Rudrapatel2812/Alex_Finance_Planner",
     },
     {
       title:       "Interview AI Agent",
-      description: "AI-driven mock interviewer powered by Whisper (voice input), Claude/OpenAI (question generation), and LangChain orchestration. Parses resumes and JDs to generate role-aligned questions in real time. Boosted user engagement by 60% through dynamic voice-based conversational flows.",
-      tech:        ["Whisper", "Claude API", "OpenAI", "LangChain", "FastAPI", "Voice AI"],
+      description: "AI-powered interview preparation agent using Whisper for speech-to-text input and Claude/OpenAI for role-specific question generation. Multi-turn conversation with memory and context-aware reasoning. Achieved 60% engagement improvement over baseline through dynamic voice-based flows.",
+      tech:        ["Python", "FastAPI", "React", "OpenAI Whisper", "Claude API", "LangChain", "Docker"],
       liveUrl:     "",
       repoUrl:     "https://github.com/Rudrapatel2812/interview_pilot_ai",
     },
@@ -1147,8 +1147,9 @@ const DATA = {
   // ✏️ EDIT YOUR PUBLICATIONS HERE
   publications: [
     {
-      title: "GAN-based Image Super-Resolution: A Technical Perspective",
-      venue: "International Conference on ICT for Intelligent Systems (ICTIS 2023)",
+      title: "GAN (Generative Adversarial Network)-Based Image Super-Resolution: A Technical Perspective",
+      venue: "ICTIS 2023 — International Conference on ICT for Intelligent Systems",
+      url:   "https://www.researchgate.net/publication/373530962_GAN_Generative_Adversarial_Network-Based_Image_Super-Resolution_A_Technical_Perspective",
     },
   ],
 
@@ -1363,10 +1364,10 @@ function renderEducation() {
         <div style="margin-bottom:2.5rem" class="fade-up">
           <div class="certs-eyebrow">Publications</div>
           ${DATA.publications.map(p => `
-            <div class="pub-card">
-              <div class="pub-title">${p.title}</div>
+            ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="pub-card" style="display:block;text-decoration:none;color:inherit;cursor:pointer">` : '<div class="pub-card">'}
+              <div class="pub-title">${p.title}${p.url ? ` ${ICONS.external}` : ''}</div>
               <div class="pub-venue">${p.venue}</div>
-            </div>
+            ${p.url ? '</a>' : '</div>'}
           `).join('')}
         </div>
       ` : ''}
