@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rudra Patel | ML Engineer & AI Researcher</title>
-  <meta name="description" content="Portfolio of Rudra Patel | ML Engineer, AI Researcher, and NASA ARCS Lab Research Assistant." />
+  <title>Rudra Patel | Portfolio</title>
+  <meta name="description" content="Portfolio of Rudra Patel: building and running production systems, from code to cloud. Lumen Black Lotus Labs, NASA ARCS Lab at CSUN, ISRO. M.S. Computer Science, CSUN." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -1069,8 +1069,8 @@
 // ════════════════════════════════════════════════════════════════════
 const DATA = {
   name:  "Rudra Patel",
-  title: "ML Engineer & AI Researcher",
-  bio:   "4+ years building intelligent systems at the intersection of machine learning, robotics, and cloud infrastructure. From deploying satellite ML pipelines at ISRO to RL-based rover navigation at NASA's ARCS Lab, shipping production-grade AI that scales.",
+  title: "I build reliable systems, from code to cloud.",
+  bio:   "4+ years building, shipping, and running production systems end to end, from application code and data pipelines to cloud infrastructure and CI/CD. Most recently at Lumen Technologies' Black Lotus Labs, turning 2.4M+ real attacker events into threat intelligence with LLMs, Kafka, and Elasticsearch. Before that: state-of-the-art MRI research at CSUN's NASA ARCS Lab, satellite ML at ISRO, and production AI at Nxon AI. M.S. Computer Science, CSUN, Dec 2026.",
 
   // ✏️ EDIT YOUR CONTACT INFO HERE
   contact: {
@@ -1078,19 +1078,29 @@ const DATA = {
     linkedin: "https://www.linkedin.com/in/rudra-patel-643324203",
     github:   "https://github.com/Rudrapatel2812",
     phone:    "(747) 786-5589",
-    location: "San Francisco, CA",
+    location: "Los Angeles, CA · Open to relocation (US)",
   },
 
   // ✏️ EDIT YOUR EXPERIENCE HERE
   experience: [
     {
+      company: "Lumen Technologies, Black Lotus Labs (Remote)",
+      role:    "Software Engineer Intern, Data & AI",
+      dates:   "May 2026 – Aug 2026",
+      bullets: [
+        "Built a honeynet threat intelligence pipeline (Cowrie honeypots, Kafka over SSL, Logstash, Elasticsearch) provisioned with OpenTofu/Terraform, capturing and analyzing 2.4M+ real attacker events.",
+        "Used LLMs (local Ollama inference) to classify attacks against MITRE ATT&CK and Kill Chain and to identify botnet families (Mirai, Andromeda, Go-scanner), cutting false positives by 30%.",
+        "Built Grafana dashboards across 14 iterative versions with anomaly detection and data quality monitoring, reducing mean time to detect by 40%.",
+      ],
+    },
+    {
       company: "NASA Collaborative Robotics & AI, ARCS Lab, CSUN",
       role:    "Research Assistant",
-      dates:   "Feb 2025 – Present",
+      dates:   "Feb 2025 – Apr 2026",
       bullets: [
-        "Reduced rover localization error by 30% by building and deploying RL-based navigation pipelines using ROS2 and PyTorch.",
-        "Improved model robustness across 5+ terrain types by simulating Mars-like environments using GANs for agent testing.",
-        "Cut firmware validation time by integrating telemetry and diagnostic tooling into CI/CD loops with a cross-functional team.",
+        "Built multi-modal deep learning models for MRI brain tumor segmentation reaching state-of-the-art BraTS benchmark results (my M.S. thesis).",
+        "Designed data pipelines and analytics infrastructure on GCP serving 50+ engineers, cutting query latency from hours to under 5 minutes.",
+        "Developed anomaly detection and monitoring for safety-critical systems in Python, PyTorch, and C++, improving reliability by 30%.",
       ],
     },
     {
@@ -1119,6 +1129,13 @@ const DATA = {
   // For liveUrl / repoUrl: paste the full URL (e.g. "https://github.com/rudrapatel/legal-chatbot")
   // Leave as "" to hide the button entirely
   projects: [
+    {
+      title:       "Honeynet Threat Intelligence Platform",
+      description: "End-to-end security data platform: Cowrie SSH/Telnet honeypots stream into SSL-encrypted Kafka, through Logstash ETL into Elasticsearch, with Grafana dashboards on top. A local LLM enriches events with MITRE ATT&CK mapping and AbuseIPDB reputation to surface attacker infrastructure and campaigns across 2.4M+ events.",
+      tech:        ["Python", "Kafka", "Logstash", "Elasticsearch", "Grafana", "Ollama", "OpenTofu", "DigitalOcean"],
+      liveUrl:     "",
+      repoUrl:     "",
+    },
     {
       title:       "Washington State Legal Assistant",
       description: "AI-powered legal research chatbot covering 12,000+ Washington State RCW sections. Uses RAG with a similarity threshold anti-hallucination system. Zero hallucination policy enforced at the retrieval layer. Serves 800+ users with rate limiting and row-level security in production.",
@@ -1158,15 +1175,19 @@ const DATA = {
     },
     {
       category: "Databases & Data",
-      items:    ["PostgreSQL", "MySQL", "MongoDB", "Redis", "FAISS", "Pinecone", "Apache Kafka", "Elasticsearch", "Apache Spark", "Airflow", "dbt"],
+      items:    ["PostgreSQL", "pgvector", "MySQL", "MongoDB", "Redis", "FAISS", "Pinecone", "Apache Kafka", "Elasticsearch", "Logstash", "Apache Spark", "Airflow", "dbt", "Grafana"],
     },
     {
       category: "Cloud & DevOps",
-      items:    ["AWS (EC2, S3, Lambda, SageMaker)", "Azure", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "CI/CD", "Linux"],
+      items:    ["AWS (EC2, S3, Lambda, SageMaker)", "GCP (BigQuery, Vertex AI)", "Azure", "Docker", "Kubernetes", "Terraform / OpenTofu", "GitHub Actions", "CI/CD", "Linux"],
     },
     {
-      category: "ML & MLOps",
-      items:    ["LLM Fine-tuning", "RAG", "Reinforcement Learning", "JAX", "MLflow", "Kubeflow", "CUDA", "Model Monitoring", "NLP", "Time Series Forecasting"],
+      category: "ML & AI",
+      items:    ["LLMs & Agentic AI", "LangGraph", "MCP", "RAG", "Ollama", "LLM Fine-tuning", "Computer Vision", "Medical Imaging", "Anomaly Detection", "NLP", "Time Series Forecasting"],
+    },
+    {
+      category: "MLOps",
+      items:    ["MLflow", "Weights & Biases", "Vertex AI", "Kubeflow", "CUDA", "Model Monitoring", "Model Versioning"],
     },
     {
       category: "Engineering Practices",
@@ -1174,7 +1195,7 @@ const DATA = {
     },
     {
       category: "AI Tools",
-      items:    ["Claude (Anthropic)", "GitHub Copilot", "Cursor", "Codeium"],
+      items:    ["Claude Code", "Claude (Anthropic)", "GitHub Copilot", "Cursor"],
     },
   ],
 
@@ -1182,9 +1203,9 @@ const DATA = {
   education: [
     {
       school:  "California State University, Northridge",
-      degree:  "Master of Computer Science",
-      dates:   "Expected May 2026",
-      details: "GPA: 4.0 · Applied ML · Statistical Inference · Robotics · Data Visualization · NLP",
+      degree:  "M.S. Computer Science",
+      dates:   "Dec 2026",
+      details: "GPA: 4.0 · Thesis: deep learning for brain tumor detection on MRI (state-of-the-art BraTS results) · Applied ML · Statistical Inference · Robotics · NLP",
     },
     {
       school:  "CSPIT, Charusat University, India",
@@ -1196,6 +1217,8 @@ const DATA = {
 
   // ✏️ EDIT YOUR CERTIFICATIONS HERE
   certifications: [
+    "Winner, YC Hackathon",
+    "Winner, Emergent Hackathon",
     "Oracle Cloud Infrastructure 2024 Generative AI Certified Professional",
     "Career Essentials in Data Analysis, Microsoft & LinkedIn",
     "AZ-104 Microsoft Azure Administrator, KodeKloud",
@@ -1216,8 +1239,8 @@ const DATA = {
   // Stats shown in the About section
   stats: [
     { value: "4+",   label: "Years Experience" },
-    { value: "2TB+", label: "Data Processed" },
-    { value: "50%",  label: "Inference Speedup" },
+    { value: "2.4M+", label: "Security Events Analyzed" },
+    { value: "800+", label: "Users on Shipped AI" },
     { value: "4.0",  label: "Master's GPA" },
   ],
 };
@@ -1284,7 +1307,7 @@ function renderHero() {
   const [first, ...rest] = DATA.name.split(' ');
   document.getElementById('hero').innerHTML = `
     <div class="container">
-      <p class="hero-label">Available for opportunities</p>
+      <p class="hero-label">Open to full-time roles · Available now</p>
       <h1 class="hero-name">
         ${first}<br>
         <span class="line2">${rest.join(' ')}</span>
@@ -1504,7 +1527,7 @@ function renderHuman() {
           <div class="facts-list">
             <div class="fact-item">
               <span class="fact-num">01</span>
-              <span class="fact-text">My career went from <strong>ISRO to NASA</strong>. I didn't plan it that way, it just kept getting more interesting</span>
+              <span class="fact-text">My career went from <strong>ISRO to NASA to tracking real attackers</strong> at Black Lotus Labs. I didn't plan it that way, it just kept getting more interesting</span>
             </div>
             <div class="fact-item">
               <span class="fact-num">02</span>
@@ -1534,11 +1557,11 @@ function renderHuman() {
             </div>
             <div class="currently-item">
               <span class="currently-dot reading"></span>
-              <span>Reading about diffusion models and world models in RL</span>
+              <span>Building with agentic AI, LangGraph, and MCP</span>
             </div>
             <div class="currently-item">
               <span class="currently-dot active"></span>
-              <span>Open to full-time ML Engineer / Research roles, May 2026</span>
+              <span>Wrapping up my M.S. at CSUN and open to full-time roles, available now</span>
             </div>
           </div>
         </div>
@@ -1566,7 +1589,7 @@ function renderContact() {
       <p class="sec-eyebrow">08. Contact</p>
       <h2 class="sec-title">Let's <em>Connect</em></h2>
       <p class="contact-intro fade-up">
-        Whether you're working on a cutting-edge ML problem, hiring for an ML/AI role, or just want to talk shop, my inbox is always open.
+        Whether you're hiring, building something hard, or just want to talk shop, my inbox is always open.
       </p>
       <div class="contact-grid">
         ${items.map((item, i) => `
